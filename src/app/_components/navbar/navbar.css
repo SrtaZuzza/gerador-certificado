@@ -1,0 +1,13 @@
+.navbar {
+    background-color: white;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #ccc;
+}
+
+.navbar-logo img {
+    height: 40px;
+}
+
+.active, .nav-link.active {
+    color: #3b5ac2;
+}
