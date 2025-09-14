@@ -1,4 +1,6 @@
-<button class="custom-button">
-    <i class="bi bi-plus-lg"></i>
-    Botão Secundário
+<button [ngStyle]="disabled ? {'opacity': '50%'} : {}" class="d-flex align-items-center custom-button">
+    @if (icone) {
+        <i class="{{icone}}"></i>
+    }
+    {{textoBotao}}
 </button>
