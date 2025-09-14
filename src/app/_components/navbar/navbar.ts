@@ -9,7 +9,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 })
 export class Navbar implements OnInit {
     ngOnInit(): void { // Faz coisas durante a inicialização
-        console.log("iniciou")
+        // console.log("iniciou")
     }
 
 }

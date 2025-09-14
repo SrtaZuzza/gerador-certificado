@@ -4,24 +4,26 @@
             <i class="bi bi-arrow-left"></i>
             <p class="m-0">Voltar</p>
         </div>
-        <app-secondary-button></app-secondary-button>
+        <app-secondary-button (click)="downloadCertificado()" icone="bi bi-download" textoBotao="Download"></app-secondary-button>
     </div>
-    <div class="certificado d-flex justify-content-center align-items-center">
-        <img class="icone-medalha" src="Certificate_Ribbon.png" alt="ícone de medalha">
-        <div class="conteudo-certificado">
-            <img class="assinatura" src="Certificate_Signature.svg" alt="assinatura">
-            <div class="info-certificado d-flex flex-column align-items-center">
-                <article class="titulos">
-                    <h1>CERTIFICADO DE CONCLUSÃO</h1>
-                    <p>Este certificado comprova que</p>
-                </article>
-                <p class="nome-aluno">Ana Silva Lopes</p>
-                <article class="lista-atividade">
-                    <p>concluiu com sucesso as seguintes atividades:</p>
-                    <p class="atividades">Introdução ao Angular, Configuração com Angular CLI, Criação de componentes reutilizáveis, Manipulação de dados, Implementação de data binding, Criação de rotas com Angular Router, Consumo de APIs REST</p>
-                </article>
+    @if (certificado) {
+        <div #certificadoContainer class="certificado d-flex justify-content-center align-items-center">
+            <img class="icone-medalha" src="Certificate_Ribbon.png" alt="ícone de medalha">
+            <div class="conteudo-certificado">
+                <img class="assinatura" src="Certificate_Signature.svg" alt="assinatura">
+                <div class="info-certificado d-flex flex-column align-items-center">
+                    <article class="titulos">
+                        <h1>CERTIFICADO DE CONCLUSÃO</h1>
+                        <p>Este certificado comprova que</p>
+                    </article>
+                    <p class="nome-aluno">{{certificado.nome}}</p>
+                    <article class="lista-atividade">
+                        <p>concluiu com sucesso as seguintes atividades:</p>
+                        <p class="atividades">{{certificado.atividades.join(', ')}}</p>
+                    </article>
+                </div>
+                <p class="data-emissao">Emitido em {{certificado.dataEmissao}}</p>
             </div>
-            <p class="data-emissao">Emitido em 14/09/2025</p>
         </div>
-    </div>
+    }
 </div>

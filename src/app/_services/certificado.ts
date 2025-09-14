@@ -8,7 +8,7 @@ export class CertificadoService {
     certificados: CertificadoInterface[] = [];
 
     adicionarCertificado(certificado: CertificadoInterface) {
-        this.certificados.push({...certificado});
+        this.certificados.unshift({...certificado});
         localStorage.setItem('certificados', JSON.stringify(this.certificados));
     }
 }
